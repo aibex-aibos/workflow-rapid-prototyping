@@ -1,0 +1,9 @@
+# STATUS — workflow-rapid-prototyping 0.1.0
+
+Implementierungsplan: Memo 16 im Konzeptprojekt `K-Knowledge/KR-Rules/KRR-Rapid-Prototyping`, freigegeben von iHux am 2026-12-17 (Memo 17). Jeder Kandidat führt diese Tabelle nach; sein Tag zeigt den Fortschritt bis dahin (Spec 01, § 7).
+
+| # | Teilziel | Stand | Ergebnis |
+|---|---|---|---|
+| T1 | Paket-Repo | ◐ | rc1: Manifest, `workflow.yaml`, README, LICENSE, NOTICE |
+| T2 | Regel | ☐ | |
+| T3 | Probe | ☐ | |
