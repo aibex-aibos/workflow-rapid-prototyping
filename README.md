@@ -2,7 +2,7 @@
 
 Workflow **Rapid Prototyping** für AIbex AIBOS: Iterationen aus Sprint-Ziel, Umsetzen, Test durch den User und Freigabe, ohne Fragepakete. Ein kleines Ziel wird sofort gebaut und danach dokumentiert; ein Vorhaben läuft über Sprints für Absicht, Spec und Implementierungsplan und danach je Teilziel über einen Sprint. Solange ein Lauf aktiv ist, ersetzt der Workflow den geführten Dialog (`knowledge-guided-dialog`).
 
-Die Maschine steht in `workflow.yaml` und läuft auf der Engine `knowledge-workflows`.
+Die YAML-Definition in `workflow.yaml` ist ein Baum aus Schritten, Entscheidungen und Schleifen; sie läuft auf der Engine `knowledge-workflows` 0.2 (ab Paketversion 0.2.0, vorher eine flache Zustandsmaschine). Den Baum mit dem Stand eines Laufs zeigt `~/.aibos/bin/aibos --run workflow tree`.
 
 ## Voraussetzung
 
@@ -13,10 +13,10 @@ AIBOS 0.9 oder neuer unter 1.0, Vault gebunden. AIBOS 0.9 kennt den Typ `workflo
 Als Beta (Vorabversion) nur mit Bereich:
 
 ```bash
-AIBOS_PRERELEASE=1 ~/.aibos/bin/aibos --fetch "workflow-rapid-prototyping~=0.1.0"
+AIBOS_PRERELEASE=1 ~/.aibos/bin/aibos --fetch "workflow-rapid-prototyping~=0.2.0"
 ```
 
-oder mit der genauen Fassung, etwa `~/.aibos/bin/aibos --fetch "workflow-rapid-prototyping==0.1.0-rc<n>"`. Die Engine `knowledge-workflows` kommt als Abhängigkeit mit.
+oder mit der genauen Fassung, etwa `~/.aibos/bin/aibos --fetch "workflow-rapid-prototyping==0.1.0-rc<n>"`. Die Engine `knowledge-workflows` 0.2.0-rc5 kommt als Abhängigkeit mit. Läufe aus 0.1 lassen sich mit der Engine 0.2 nur lesen; ein neuer Lauf beginnt mit „Rapid Prototyping“.
 
 ## Benutzen
 
@@ -26,7 +26,7 @@ Im Chat „Rapid Prototyping“ sagen, auch mit einem Ziel („Rapid Prototyping
 
 | Teil | Zweck |
 |---|---|
-| `workflow.yaml` | die Maschine: Auswahl, Umsetzen, Test, Freigabe, Fortsetzung, Abschluss |
+| `workflow.yaml` | die YAML-Definition als Baum: Schleife *Iteration* mit Schleife *Kandidat* (Umsetzen, Test), Freigabe, Weitere Iteration?; Gruppe *Abschluss* |
 | `knowledge/@Rule/Rapid-Prototyping/Rapid Prototyping.md` | die Regel für Assistenten |
 
 ## Lizenz
