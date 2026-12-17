@@ -8,7 +8,7 @@ Der Workflow **Rapid Prototyping**: Iterationen aus Sprint-Ziel, Umsetzen, Test 
 - **Sofort los:** keine Frage „Kennst du den Workflow?“, kein Einstieg, keine Kurzinformation. Wer „Rapid Prototyping“ sagt, kennt den Workflow.
 - **Laufenden Lauf fortsetzen:** Zuerst liest du `<aibos> --run workflow status`. Ist dort schon eine Instanz von `workflow-rapid-prototyping` mit `active`, setzt du sie fort, mit `--instance <kennung>` bei jedem Event: in *Auswahl* mit `ziel-gesetzt`, sonst im Zustand, in dem sie steht. Einen zweiten Lauf startest du nicht.
 - **Neuer Lauf:** Gibt es keinen, startest du ihn mit `<aibos> --run workflow start workflow-rapid-prototyping --actor user` (mit einem Ticket dazu `--input '{"ticket":"<datei>"}'`). `<aibos>` ist der ausgeschriebene Pfad des Weiterleiters aus dem Block `<aibos-kernel-skills>`, der Aufruf steht allein (Regel *Workflow-Engine*).
-- **Plan:** Fehlt in einem Projekt mit `@/` die Datei `@Plan/Plan.md`, legst du sie mit dem ersten Commit des Laufs an: Stand, Zeile `**Phase:**`, Schritte, Offen.
+- **Plan:** Fehlt in einem Projekt mit `@/` die Datei `@Plan/Plan.md`, legst du sie spätestens mit dem ersten Kandidaten an (Tabelle *Iteration*, Umsetzen, Schritt 3).
 - Dann:
   - **ohne Ziel:** fragst du „Was soll als Nächstes umgesetzt werden?“;
   - **mit Ziel:** meldest du `ziel-gesetzt` und beginnst das Umsetzen;
@@ -36,7 +36,7 @@ Jedes Event meldest du, sobald es eintritt, mit `<aibos> --run workflow event <n
 
 | Zustand | Was du tust | Event |
 |---|---|---|
-| Umsetzen | bauen bzw. schreiben und prüfen (Tests, Build, Lesen); den Kandidaten bereitlegen: bei Code ein Commit mit `version: <x.y.z>-rc<n>` im Manifest und ein annotierter Tag `v<x.y.z>-rc<n>`, bei einem Dokument ein Commit mit Version `0.<n>`; eine Empfehlung für den Test nennen | `kandidat-bereit` mit `{"stand": "<tag oder commit>"}` |
+| Umsetzen | in dieser Reihenfolge: **1.** die Spiegelzeile schreiben, als Text zusammen mit dem Aufruf `ziel-gesetzt` bzw. vor dem ersten Werkzeug (*Sprint-Ziele*); **2.** bauen bzw. schreiben und prüfen (Tests, Build, Lesen); **3.** `ls @Plan/Plan.md`: fehlt die Datei, sie anlegen (Stand, Zeile `**Phase:**`, Schritte, Offen), sonst nachführen; **4.** den Kandidaten bereitlegen, mit dem Plan im selben Commit: bei Code mit `version: <x.y.z>-rc<n>` im Manifest und einem annotierten Tag `v<x.y.z>-rc<n>`, bei einem Dokument mit Version `0.<n>`; **5.** eine Empfehlung für den Test nennen | `kandidat-bereit` mit `{"stand": "<tag oder commit>"}` |
 | Test | warten. „OK“ des Users → `test-ok`; ein Befund → `befund`, zurück ins Umsetzen, neuer Kandidat | `test-ok` mit `{"freigegeben": "<stand>"}` bzw. `befund` mit `{"stand": ""}` |
 | Freigabe | das Memo der Iteration schreiben; bei Code die Spec nachführen und Testaufgaben anhängen; ein Dokument auf *Freigegeben* setzen (Version `1.0` bzw. nächste ganze Stufe); ein Ticket schließen (`adopted`); Plan und `STATUS.md` nachführen; committen | `freigegeben` mit `{"commit": "<kennung>"}` |
 | Fortsetzung | „Weitere Iteration?“ mit deinem Vorschlag (bei einem Vorhaben das nächste fehlende Dokument bzw. Teilziel); „weiter“ beginnt die nächste Iteration, „Stopp“ den Abschluss | `weiter` mit `{"commit": "", "ticket": ""}`, `stopp` oder `exploration` |
