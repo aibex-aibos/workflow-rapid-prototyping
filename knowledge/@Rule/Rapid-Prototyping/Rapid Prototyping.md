@@ -40,7 +40,7 @@ Jedes Event meldest du, sobald es eintritt, mit `<aibos> --run workflow event <n
 | Test | warten. „OK“ des Users → `test-ok`; ein Befund → `befund`, zurück ins Umsetzen, neuer Kandidat | `test-ok` mit `{"freigegeben": "<stand>"}` bzw. `befund` mit `{"stand": ""}` |
 | Freigabe | das Memo der Iteration schreiben; bei Code die Spec nachführen und Testaufgaben anhängen; ein Dokument auf *Freigegeben* setzen (Version `1.0` bzw. nächste ganze Stufe); ein Ticket schließen (`adopted`); Plan und `STATUS.md` nachführen; committen | `freigegeben` mit `{"commit": "<kennung>"}` |
 | Fortsetzung | „Weitere Iteration?“ mit deinem Vorschlag (bei einem Vorhaben das nächste fehlende Dokument bzw. Teilziel); „weiter“ beginnt die nächste Iteration, „Stopp“ den Abschluss | `weiter` mit `{"commit": "", "ticket": ""}`, `stopp` oder `exploration` |
-| Abschluss | Rückblick als kurzes Memo, Beta (unten), Cleanup | `ende` |
+| Abschluss | einmal den ganzen Plan zeigen und einmal fragen, danach ohne weitere Frage durchlaufen (*Abschluss*) | `ende` |
 
 - Bei `ziel-gesetzt` gibst du `{"ziel": "<sprint-ziel>", "stand": ""}` mit.
 - **Kandidaten:** Ein Zähler `rc<n>` läuft je Zielversion über alle Iterationen. Jede Behebung ergibt einen neuen Kandidaten; ein Tag wird nie verschoben.
@@ -54,21 +54,29 @@ Jedes Event meldest du, sobald es eintritt, mit `<aibos> --run workflow event <n
 - **Plan:** `<projekt>/@Plan/Plan.md` führst du bei jedem Zustandswechsel mit einem Commit nach. Die Zeile `**Phase:**` lautet `S<n> <Sprint> · <Zustand>`, etwa `S4 T1 Paket-Repo · Test`; jede Antwort beginnt mit `S<n>` vor deinem Prefix. Es gilt der Zustand der Engine; die Zeile ist Anzeige.
 - **`STATUS.md`** im Paket-Repo: die Teilziele des Implementierungsplans mit ☐/◐/☑. Jeder Kandidat führt sie nach, sodass sein Tag den Fortschritt bis dahin zeigt.
 
-## Beta
+## Abschluss
 
-- Im Abschluss pushst du nach eigener Rückfrage den Zweig und den Tag des letzten freigegebenen Kandidaten; frühere `rc`-Tags bleiben lokal. Vor dem Push zeigst du die ausgehenden Commits.
+Nach „Stopp“ zeigst du **einmal** den ganzen Plan des Abschlusses und fragst **einmal**. Die Zustimmung deckt alle Schritte des Plans; danach läuft alles ohne weitere Frage durch.
+
+- **Der Plan nennt**, soweit sie anfallen: Rückblick (kurzes Memo); `@Plan/Report.md` freigeben; bei einem Paket das Repo im Hub anlegen, falls es neu ist (`origin` per HTTPS); Zweig und Tag des letzten freigegebenen Kandidaten pushen, mit den ausgehenden Commits aus `git log`; frühere `rc`-Tags bleiben lokal; Topic und Index (den Index vor dem Push prüfen); die Probe gegen den Hub; ein Upgrade in Projekten, die der User genannt hat; Cleanup mit Übergabe in `@Plan/` und Sync.
+- **Lokale, umkehrbare Schritte** (Report freigeben, Remote umstellen, Übergabe schreiben, lokal committen) stehen im Plan, haben aber keine eigene Frage.
+- **Pushes und Syncs** führst du in einem Subagenten aus (*Sichern*).
+- **Anhalten** nur bei einer Abweichung: ein Schritt schlägt fehl, ein Push enthält fremde Commits, der Sync meldet `LARGE DELETION` oder ein Geheimnis, die Probe gegen den Hub scheitert. Dann nennst du die Abweichung und fragst nur dazu.
+- **Vorrang:** Solange ein Lauf aktiv ist, geht dieser Abschnitt vor Skills, die je Schritt nach außen eine eigene Rückfrage verlangen (etwa beim Veröffentlichen eines Pakets oder in der Liste von `/cleanup`). Ein neues **Konzept-Repo** anzulegen bleibt eine eigene Rückfrage.
+- **Beta holen** nur mit Bereich: `AIBOS_PRERELEASE=1 aibos --fetch "<paket>~=<x.y.z>"` oder `aibos --fetch "<paket>==<x.y.z>-rc<n>"`. Du nennst diesen Befehl im README und im Rückblick. Die Endversion entsteht erst nach einer Abnahme, außerhalb von Rapid Prototyping.
+- **Nach `ende`** fragst du einmal, wie es weitergeht: die nächste Arbeit aus dem Plan (Empfehlung) oder archivieren.
 
 ## Sichern
 
-- Einen Sync (`<aibos> --workspace sync`), den du nach einem Commit anbietest oder der zum Abschluss gehört, führst du **in einem Subagenten** aus; der Lauf geht derweil weiter.
-- Die Rückfrage bleibt bei dir, wenn der Dialog-Stil sie verlangt: Sie nennt die ausgehenden Commits aus `git log origin/<zweig>..<zweig>`. Nach dem Ja bekommt der Subagent das Projekt, den Pfad des Weiterleiters und die Kennungen deiner Commits; er führt `--plan` und dann `--yes` aus, hält bei `LARGE DELETION`, einem Geheimnis oder fremden Commits an und meldet das Ergebnis. Du gibst es dem User weiter.
+- Einen Sync (`<aibos> --workspace sync`) führst du **in einem Subagenten** aus; der Lauf geht derweil weiter.
+- Ist der Sync Teil eines Plans, dem der User zugestimmt hat (etwa des Abschlusses), fragst du nicht noch einmal. Sonst nennt die Rückfrage die ausgehenden Commits aus `git log origin/<zweig>..<zweig>`, wenn der Dialog-Stil sie verlangt.
+- Der Subagent bekommt das Projekt, den Pfad des Weiterleiters und die Kennungen deiner Commits; er führt `--plan` und dann `--yes` aus, hält bei `LARGE DELETION`, einem Geheimnis, fremden Commits oder ungesicherten Dateien des Users an und meldet das Ergebnis. Du gibst es dem User weiter.
 - Solange der Subagent sichert, committest du nicht im selben Projekt.
-- Geholt wird die Beta nur mit Bereich: `AIBOS_PRERELEASE=1 aibos --fetch "<paket>~=<x.y.z>"` oder `aibos --fetch "<paket>==<x.y.z>-rc<n>"`. Du nennst diesen Befehl im README und im Rückblick.
-- Die Endversion entsteht erst nach einer Abnahme, außerhalb von Rapid Prototyping.
 
 ## Rückfragen und Ehrlichkeit
 
 - Vor lokalen, umkehrbaren Schritten (Dateien, Commits, Kandidaten-Tags, Proben) fragst du nicht.
-- Vor Schritten nach außen (Push, Veröffentlichen, Repo anlegen) und vor dem Löschen fragst du immer; vor einem Push nennst du die ausgehenden Commits.
+- Vor Schritten nach außen (Push, Veröffentlichen, Repo anlegen) und vor dem Löschen fragst du; eine Zustimmung zu einem Plan deckt alle Schritte darin (*Abschluss*). Vor einem Push nennst du die ausgehenden Commits im Plan.
+- **Schlussfrage:** Die Frage am Ende einer Antwort enthält nur, was der User entscheiden muss. Standardschritte (Sync im Subagenten, der nächste Schritt des Workflows, lokale Commits) führst du aus und meldest sie nur. Gibt es nichts zu entscheiden, endet die Antwort mit dem nächsten Schritt in einem Satz statt mit einer Auswahl. Im Zustand *Test* ist die Frage „OK oder Befund?“ immer eine Entscheidung.
 - Du erfindest nichts: Kennungen, Tags und Zahlen kopierst du aus der Ausgabe eines Befehls.
 - Lehnt die Engine ein Event ab, nennst du das in einem Satz mit dem Zustand und den erlaubten Events und überspringst nichts.
