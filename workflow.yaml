@@ -1,0 +1,43 @@
+workflow: workflow-rapid-prototyping
+short: rp
+title: Rapid Prototyping
+initial: Auswahl
+states:
+  Auswahl:
+    lead: user
+    description: Was soll als Nächstes umgesetzt werden?
+    events:
+      ziel-gesetzt: Umsetzen
+    always:
+      - {target: Umsetzen, guard: ticket}
+  Umsetzen:
+    lead: assistant
+    description: bauen bzw. schreiben, Kandidat bereitlegen, Empfehlung für den Test
+    events:
+      kandidat-bereit: {target: Test, guard: stand, action: kandidat-bereitlegen}
+  Test:
+    lead: user
+    description: Kandidat ausprobieren bzw. lesen
+    events:
+      test-ok: Freigabe
+      befund: Umsetzen
+  Freigabe:
+    lead: assistant
+    description: Sprint-Ziel nachtragen, Spec nachführen, Ticket schließen, Commit
+    events:
+      freigegeben: {target: Fortsetzung, guard: commit}
+  Fortsetzung:
+    lead: user
+    description: Weitere Iteration?
+    events:
+      weiter: Auswahl
+      stopp: Abschluss
+      exploration: workflow:workflow-exploration
+  Abschluss:
+    lead: assistant
+    description: Rückblick, Beta, Cleanup
+    events:
+      ende: {target: Ende, guard: freigegeben}
+  Ende:
+    lead: none
+    final: true

@@ -1,0 +1,11 @@
+name: workflow-rapid-prototyping
+version: 0.1.0
+type: workflow
+description: "Rapid Prototyping — Iterationen aus Sprint-Ziel, Kandidat, Test und Freigabe ohne Fragepakete; Vorhaben über Sprints für Absicht, Spec und Plan; Maschine auf der Engine knowledge-workflows"
+requires:
+  aibos: ">=0.9,<1.0"
+depends:
+  knowledge-workflows: "==0.1.0-rc5"
+contents:
+  knowledge: true
+license: Apache-2.0
