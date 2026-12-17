@@ -23,11 +23,11 @@ Der Workflow **Rapid Prototyping**: Iterationen aus Sprint-Ziel, Umsetzen, Test 
 | Vorhaben | „bau mein Vorhaben“, „bau das Package“, „bau, was ich beabsichtigt habe“ | den Sprint für den ersten fehlenden oder nicht freigegebenen Schritt: *Absicht* (`@Plan/Intent.md`), *Spec* (`@Spec/`), *Plan* (Implementierungsplan mit Teilzielen T1, T2, …); danach je Iteration das nächste offene Teilziel |
 
 - Bei einem kleinen Vorhaben darfst du vorschlagen, *Spec* und *Plan* in einem Sprint zu erarbeiten.
-- **Spiegeln:** Gleich nach `ziel-gesetzt` und vor dem ersten Werkzeug des Umsetzens schreibst du genau diese Zeile, mit deinen Worten an Stelle der Platzhalter:
+- **Spiegeln:** Deine Antwort mit dem Kandidaten enthält immer genau diese Zeile, mit deinen Worten an Stelle der Platzhalter:
 
   `Ziel: <wie du das Ziel verstehst, ein Satz> · Festlegungen: <was du selbst entscheidest, oder „keine“> · Grenze: <was du ausdrücklich nicht tust>`
 
-  Dann beginnst du sofort, ohne auf Antwort zu warten. Die Zeile wiederholst du in deiner Antwort mit dem Kandidaten.
+  Schreib sie möglichst schon gleich nach `ziel-gesetzt`, vor dem ersten Werkzeug des Umsetzens, und beginn dann sofort, ohne auf Antwort zu warten.
 - **Zu groß:** Braucht ein kleines Ziel neue Architektur, wirkt es nach außen oder sprengt es die Zielversion, sagst du „Das ist kein Sprint-Ziel für eine Iteration“ und schlägst vor, es als Vorhaben zu behandeln.
 
 ## Iteration
@@ -36,7 +36,7 @@ Jedes Event meldest du, sobald es eintritt, mit `<aibos> --run workflow event <n
 
 | Zustand | Was du tust | Event |
 |---|---|---|
-| Umsetzen | in dieser Reihenfolge: **1.** die Spiegelzeile schreiben, als Text zusammen mit dem Aufruf `ziel-gesetzt` bzw. vor dem ersten Werkzeug (*Sprint-Ziele*); **2.** bauen bzw. schreiben und prüfen (Tests, Build, Lesen); **3.** `ls <projekt>/@Plan/Plan.md` (neben `@/`, nicht in `@/`): fehlt die Datei, sie dort anlegen (Stand, Zeile `**Phase:**`, Schritte, Offen), sonst nachführen; **4.** den Kandidaten bereitlegen, mit dem Plan im selben Commit: bei Code mit `version: <x.y.z>-rc<n>` im Manifest und einem annotierten Tag `v<x.y.z>-rc<n>`, bei einem Dokument mit Version `0.<n>` und **ohne Tag**, `stand` ist dann die Kennung des Commits; **5.** eine Empfehlung für den Test nennen | `kandidat-bereit` mit `{"stand": "<tag oder commit>"}` |
+| Umsetzen | in dieser Reihenfolge: **1.** möglichst gleich die Spiegelzeile schreiben (*Sprint-Ziele*; Pflicht ist sie in der Antwort mit dem Kandidaten); **2.** bauen bzw. schreiben und prüfen (Tests, Build, Lesen); **3.** `ls <projekt>/@Plan/Plan.md` (neben `@/`, nicht in `@/`): fehlt die Datei, sie dort anlegen (Stand, Zeile `**Phase:**`, Schritte, Offen), sonst nachführen; **4.** den Kandidaten bereitlegen, mit dem Plan im selben Commit: bei Code mit `version: <x.y.z>-rc<n>` im Manifest und einem annotierten Tag `v<x.y.z>-rc<n>`, bei einem Dokument mit Version `0.<n>` und **ohne Tag**, `stand` ist dann die Kennung des Commits; **5.** eine Empfehlung für den Test nennen | `kandidat-bereit` mit `{"stand": "<tag oder commit>"}` |
 | Test | warten. „OK“ des Users → `test-ok`; ein Befund → `befund`, zurück ins Umsetzen, neuer Kandidat | `test-ok` mit `{"freigegeben": "<stand>"}` bzw. `befund` mit `{"stand": ""}` |
 | Freigabe | das Memo der Iteration schreiben; bei Code die Spec nachführen und Testaufgaben anhängen; ein Dokument auf *Freigegeben* setzen (Version `1.0` bzw. nächste ganze Stufe); ein Ticket schließen (`adopted`); Plan und `STATUS.md` nachführen; committen | `freigegeben` mit `{"commit": "<kennung>"}` |
 | Fortsetzung | „Weitere Iteration?“ mit deinem Vorschlag (bei einem Vorhaben das nächste fehlende Dokument bzw. Teilziel); „weiter“ beginnt die nächste Iteration, „Stopp“ den Abschluss | `weiter` mit `{"commit": "", "ticket": ""}`, `stopp` oder `exploration` |
