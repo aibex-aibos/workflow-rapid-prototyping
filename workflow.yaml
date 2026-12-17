@@ -1,43 +1,51 @@
 workflow: workflow-rapid-prototyping
 short: rp
 title: Rapid Prototyping
-initial: Auswahl
-states:
-  Auswahl:
-    lead: user
-    description: Was soll als Nächstes umgesetzt werden?
-    events:
-      ziel-gesetzt: Umsetzen
-    always:
-      - {target: Umsetzen, guard: ticket}
-  Umsetzen:
-    lead: assistant
-    description: bauen bzw. schreiben, Kandidat bereitlegen, Empfehlung für den Test
-    events:
-      kandidat-bereit: {target: Test, guard: stand, action: kandidat-bereitlegen}
-  Test:
-    lead: user
-    description: Kandidat ausprobieren bzw. lesen
-    events:
-      test-ok: Freigabe
-      befund: Umsetzen
-  Freigabe:
-    lead: assistant
-    description: Sprint-Ziel nachtragen, Spec nachführen, Ticket schließen, Commit
-    events:
-      freigegeben: {target: Fortsetzung, guard: commit}
-  Fortsetzung:
-    lead: user
-    description: Weitere Iteration?
-    events:
-      weiter: Auswahl
-      stopp: Abschluss
-      exploration: workflow:workflow-exploration
-  Abschluss:
-    lead: assistant
-    description: Rückblick, Beta, Cleanup
-    events:
-      ende: {target: Ende, guard: freigegeben}
-  Ende:
-    lead: none
-    final: true
+do:
+  - loop: Iteration
+    until: stopp
+    do:
+      - decide: Was als Nächstes?
+        when: "!ticket"
+        events: {ziel-gesetzt: next}
+      - loop: Kandidat
+        until: test-ok
+        do:
+          - step: Umsetzen
+            steps: [Spiegelzeile, bauen und prüfen, Plan nachführen, Kandidat bereitlegen, Empfehlung für den Test]
+            event: kandidat-bereit
+            guard: stand
+          - decide: Test
+            events: {test-ok: exit, befund: repeat}
+      - step: Freigabe
+        steps: [Memo, Spec nachführen, Ticket schließen, Plan und STATUS, Commit]
+        event: freigegeben
+        guard: commit
+      - decide: Weitere Iteration?
+        events:
+          weiter: repeat
+          stopp: exit
+          exploration:
+            call: workflow-exploration
+  - group: Abschluss
+    do:
+      - step: Plan zeigen
+        steps: [Rückblick, Report, Push Zweig und Tag, Topic, Index, Probe gegen den Hub, Upgrade in genannten Projekten, Cleanup]
+        event: plan-gezeigt
+      - decide: ein Ja
+        events: {ja: next}
+      - loop: Durchlauf
+        until: fertig
+        do:
+          - step: Schritte ausführen
+            event: gelaufen
+          - decide: Ergebnis
+            lead: assistant
+            events: {fertig: exit, abweichung: next}
+          - decide: Abweichung klären
+            events: {weiter: repeat, abbrechen: end}
+      - step: Ende melden
+        event: ende
+        guard: freigegeben
+      - decide: Wie geht es weiter?
+        events: {naechste-arbeit: end, archivieren: end}

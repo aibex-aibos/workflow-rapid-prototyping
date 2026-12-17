@@ -5,7 +5,7 @@ Umsetzungsplan: Memo 40 im Konzeptprojekt `K-Knowledge/KR-Rules/KRR-Rapid-Protot
 | # | Schritt | Stand | Ergebnis |
 |---|---|---|---|
 | U1 | `STATUS.md` für 0.2.0 | ☑ | diese Datei |
-| U2 | `workflow.yaml` als Baum (Spec § 3) | ☐ | |
+| U2 | `workflow.yaml` als Baum (Spec § 3) | ☑ | wörtlich aus Spec § 3; mit der Engine 0.2.0-rc5 von `start` bis `done` durchlaufen, beide Ablehnungen (Pfad, Wächter `stand`) |
 | U3 | Manifest `0.2.0-rc1`, `depends ==0.2.0-rc5`; README | ☐ | |
 | U4 | Regel nach Spec § 4–§ 9 | ☐ | |
 | U5 | `anja-pruefen` | ☐ | |
