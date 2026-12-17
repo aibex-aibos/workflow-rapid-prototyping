@@ -8,5 +8,5 @@ Umsetzungsplan: Memo 40 im Konzeptprojekt `K-Knowledge/KR-Rules/KRR-Rapid-Protot
 | U2 | `workflow.yaml` als Baum (Spec § 3) | ☑ | wörtlich aus Spec § 3; mit der Engine 0.2.0-rc5 von `start` bis `done` durchlaufen, beide Ablehnungen (Pfad, Wächter `stand`) |
 | U3 | Manifest `0.2.0-rc1`, `depends ==0.2.0-rc5`; README | ☑ | Manifest `0.2.0` (der Kandidat setzt `-rc1` in U6), `depends ==0.2.0-rc5`, Beschreibung; README: Baum, `tree`, Holen `~=0.2.0`, alte Läufe |
 | U4 | Regel nach Spec § 4–§ 9 | ☑ | Baum und Pfad, `tree`, fester Satz zum alten Lauf, Knoten statt Zustände, Zähler nur im Tag, Laufdateien, Events des Abschlusses; `grep` ohne Zustände der flachen Maschine |
-| U5 | `anja-pruefen` | ☐ | |
-| U6 | Kurzprobe A2–A5, Kandidat `v0.2.0-rc1` | ☐ | |
+| U5 | `anja-pruefen` | ☑ | ohne Befund: Manifest, Name, `contents`, Version über `v0.1.0-rc7`, `knowledge-workflows 0.2.0-rc5` im Hub, Lizenz, Inhalt; Typ `workflow` mit Warnung (Spec 01, § 2) |
+| U6 | Kurzprobe A2–A5, Kandidat `v0.2.0-rc1` | ☑ | Wegwerf-Kandidat im Test-Vault: Holen mit Engine 0.2.0-rc5, `start` ohne `--definition` → `Iteration[1] / Was als Nächstes?`, `tree`, zwei Ablehnungen, Start mit Ticket → `Kandidat[1] / Umsetzen`; dieser Commit ist `rc1` |
