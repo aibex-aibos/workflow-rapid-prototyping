@@ -1,5 +1,5 @@
 name: workflow-rapid-prototyping
-version: 0.1.0-rc2
+version: 0.1.0-rc3
 type: workflow
 description: "Rapid Prototyping — Iterationen aus Sprint-Ziel, Kandidat, Test und Freigabe ohne Fragepakete; Vorhaben über Sprints für Absicht, Spec und Plan; Maschine auf der Engine knowledge-workflows"
 requires:

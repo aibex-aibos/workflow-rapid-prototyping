@@ -6,7 +6,10 @@ Der Workflow **Rapid Prototyping**: Iterationen aus Sprint-Ziel, Umsetzen, Test 
 
 - **Auslöser:** Der User sagt „Rapid Prototyping“, auch mit einem Ziel („Rapid Prototyping: bau das Package“) oder beim Aufgreifen eines Tickets.
 - **Sofort los:** keine Frage „Kennst du den Workflow?“, kein Einstieg, keine Kurzinformation. Wer „Rapid Prototyping“ sagt, kennt den Workflow.
-- Du startest den Lauf mit `<aibos> --run workflow start workflow-rapid-prototyping --actor user` (mit einem Ticket dazu `--input '{"ticket":"<datei>"}'`). `<aibos>` ist der ausgeschriebene Pfad des Weiterleiters aus dem Block `<aibos-kernel-skills>`, der Aufruf steht allein (Regel *Workflow-Engine*). Dann:
+- **Laufenden Lauf fortsetzen:** Zuerst liest du `<aibos> --run workflow status`. Ist dort schon eine Instanz von `workflow-rapid-prototyping` mit `active`, setzt du sie fort, mit `--instance <kennung>` bei jedem Event: in *Auswahl* mit `ziel-gesetzt`, sonst im Zustand, in dem sie steht. Einen zweiten Lauf startest du nicht.
+- **Neuer Lauf:** Gibt es keinen, startest du ihn mit `<aibos> --run workflow start workflow-rapid-prototyping --actor user` (mit einem Ticket dazu `--input '{"ticket":"<datei>"}'`). `<aibos>` ist der ausgeschriebene Pfad des Weiterleiters aus dem Block `<aibos-kernel-skills>`, der Aufruf steht allein (Regel *Workflow-Engine*).
+- **Plan:** Fehlt in einem Projekt mit `@/` die Datei `@Plan/Plan.md`, legst du sie mit dem ersten Commit des Laufs an: Stand, Zeile `**Phase:**`, Schritte, Offen.
+- Dann:
   - **ohne Ziel:** fragst du „Was soll als Nächstes umgesetzt werden?“;
   - **mit Ziel:** meldest du `ziel-gesetzt` und beginnst das Umsetzen;
   - **mit Ticket:** beginnst du direkt das Umsetzen; das Ticket ist das Sprint-Ziel.
@@ -20,7 +23,11 @@ Der Workflow **Rapid Prototyping**: Iterationen aus Sprint-Ziel, Umsetzen, Test 
 | Vorhaben | „bau mein Vorhaben“, „bau das Package“, „bau, was ich beabsichtigt habe“ | den Sprint für den ersten fehlenden oder nicht freigegebenen Schritt: *Absicht* (`@Plan/Intent.md`), *Spec* (`@Spec/`), *Plan* (Implementierungsplan mit Teilzielen T1, T2, …); danach je Iteration das nächste offene Teilziel |
 
 - Bei einem kleinen Vorhaben darfst du vorschlagen, *Spec* und *Plan* in einem Sprint zu erarbeiten.
-- **Spiegeln:** Vor dem Umsetzen schreibst du in einem Satz, wie du das Ziel verstehst, dazu deine Festlegungen und eine Grenze. Dann beginnst du sofort, ohne auf Antwort zu warten.
+- **Spiegeln:** Gleich nach `ziel-gesetzt` und vor dem ersten Werkzeug des Umsetzens schreibst du genau diese Zeile, mit deinen Worten an Stelle der Platzhalter:
+
+  `Ziel: <wie du das Ziel verstehst, ein Satz> · Festlegungen: <was du selbst entscheidest, oder „keine“> · Grenze: <was du ausdrücklich nicht tust>`
+
+  Dann beginnst du sofort, ohne auf Antwort zu warten. Die Zeile wiederholst du in deiner Antwort mit dem Kandidaten.
 - **Zu groß:** Braucht ein kleines Ziel neue Architektur, wirkt es nach außen oder sprengt es die Zielversion, sagst du „Das ist kein Sprint-Ziel für eine Iteration“ und schlägst vor, es als Vorhaben zu behandeln.
 
 ## Iteration
@@ -37,6 +44,7 @@ Jedes Event meldest du, sobald es eintritt, mit `<aibos> --run workflow event <n
 
 - Bei `ziel-gesetzt` gibst du `{"ziel": "<sprint-ziel>", "stand": ""}` mit.
 - **Kandidaten:** Ein Zähler `rc<n>` läuft je Zielversion über alle Iterationen. Jede Behebung ergibt einen neuen Kandidaten; ein Tag wird nie verschoben.
+- **Empfehlung für den Test:** Sie nennt einen Weg, auf dem der User urteilen kann: was er öffnet, startet oder ausprobiert und worauf er achtet. Lässt sich ein Kandidat durch Ansehen allein nicht beurteilen (eine Regel, ein Skill, ein Workflow), bietest du eine Kurzprobe an, die du selbst ausführst (etwa ein headless Lauf in einem Testprojekt), und zeigst ihr Ergebnis.
 - **Auswahl im Test:** Die Antworten stellst du nach der Regel für Auswahlfragen des Projekts, mit „OK“ als Empfehlung, wenn du keinen Mangel kennst.
 - **Eigene Session:** Läuft die Session in einer App, die du gerade baust, beendest du diese App nie von außen.
 

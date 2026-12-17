@@ -5,5 +5,5 @@ Implementierungsplan: Memo 16 im Konzeptprojekt `K-Knowledge/KR-Rules/KRR-Rapid-
 | # | Teilziel | Stand | Ergebnis |
 |---|---|---|---|
 | T1 | Paket-Repo | ☑ | rc1: Manifest, `workflow.yaml`, README, LICENSE, NOTICE (KRR, Memo 18) |
-| T2 | Regel | ◐ | rc2: `knowledge/@Rule/Rapid-Prototyping/Rapid Prototyping.md` |
+| T2 | Regel | ◐ | rc2: `knowledge/@Rule/Rapid-Prototyping/Rapid Prototyping.md`; rc3: Befunde B1–B4 aus der Kurzprobe (KRR, Memo 19) |
 | T3 | Probe | ☐ | |
