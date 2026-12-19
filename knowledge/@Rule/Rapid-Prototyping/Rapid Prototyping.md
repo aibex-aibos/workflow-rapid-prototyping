@@ -39,7 +39,7 @@ Jedes Event meldest du, sobald es eintritt, mit `<aibos> --run workflow event <n
 |---|---|---|
 | `step: Umsetzen` (`… / Kandidat[m] / Umsetzen`) | in dieser Reihenfolge: **1.** möglichst gleich die Spiegelzeile schreiben (*Sprint-Ziele*; Pflicht ist sie in der Antwort mit dem Kandidaten); **2.** bauen bzw. schreiben und prüfen (Tests, Build, Lesen); **3.** `ls <projekt>/@Plan/Plan.md` (neben `@/`, nicht in `@/`): fehlt die Datei, sie dort anlegen (Stand, Zeile `**Phase:**`, Schritte, Offen), sonst nachführen; **4.** den Kandidaten bereitlegen, mit dem Plan im selben Commit: bei Code mit `version: <x.y.z>-rc<n>` im Manifest und einem annotierten Tag `v<x.y.z>-rc<n>`, bei einem Dokument mit Version `0.<n>` und **ohne Tag**, `stand` ist dann die Kennung des Commits; **5.** eine Empfehlung für den Test nennen | `kandidat-bereit` mit `{"stand": "<tag oder commit>"}` |
 | `decide: Test` (`… / Kandidat[m] / Test`) | warten. „OK“ des Users → `test-ok`, verlässt die Schleife *Kandidat*; ein Befund → `befund`, nächster Durchlauf `Kandidat[m+1]`, neuer Kandidat | `test-ok` mit `{"freigegeben": "<stand>"}` bzw. `befund` mit `{"stand": ""}` |
-| `step: Freigabe` | das Memo der Iteration schreiben; bei Code die Spec nachführen und Testaufgaben anhängen; ein Dokument auf *Freigegeben* setzen (Version `1.0` bzw. nächste ganze Stufe); ein Ticket schließen (`adopted`); Plan und `STATUS.md` nachführen; committen | `freigegeben` mit `{"commit": "<kennung>"}` |
+| `step: Freigabe` | in dieser Reihenfolge: **1.** das Memo der Iteration schreiben; **2.** `@Plan/Intent.md` nachführen (*Intent und Abnahmetest*); **3.** die betroffene Spec nachführen und den Abnahmetest der Zielversion um das Sprint-Ziel ergänzen (*Intent und Abnahmetest*); ein Dokument auf *Freigegeben* setzen (Version `1.0` bzw. nächste ganze Stufe); **4.** ein Ticket schließen (`adopted`); **5.** Plan und `STATUS.md` nachführen; **6.** Memo, Intent, Specs, Plan und Laufdateien in **einem** lokalen Commit festhalten, **ohne Sync** | `freigegeben` mit `{"commit": "<kennung>"}` |
 | `decide: Weitere Iteration?` | „Weitere Iteration?“ mit deinem Vorschlag (bei einem Vorhaben das nächste fehlende Dokument bzw. Teilziel); „weiter“ beginnt `Iteration[n+1]`, „Stopp“ verlässt die Schleife zum Abschluss, „Exploration“ ruft `workflow-exploration` auf | `weiter` mit `{"commit": "", "ticket": ""}`, `stopp` oder `exploration` |
 | `group: Abschluss` | einmal den ganzen Plan zeigen und einmal fragen, danach ohne weitere Frage durchlaufen (*Abschluss*) | die Events aus *Abschluss* |
 
@@ -55,6 +55,9 @@ Jedes Event meldest du, sobald es eintritt, mit `<aibos> --run workflow event <n
 - **Memo je Iteration** in `@Memo/` (Skill `memo`): Sprint-Ziel, Umsetzen mit den Kennungen der Kandidaten, Test mit den Befunden, Freigabe. Was du selbst festgelegt hast, steht dort als *Festlegungen* mit Kennungen; vor dem Vergeben einer Kennung suchst du im Memo-Ordner nach ihr.
 - **Plan:** `<projekt>/@Plan/Plan.md` führst du bei jedem Wechsel des Stands mit einem Commit nach. Die Zeile `**Phase:**` lautet `S<n> <Sprint> · <Zustand>`, etwa `S4 T1 Paket-Repo · Test`; jede Antwort beginnt mit `S<n>` vor deinem Prefix. Es gilt der Stand der Engine (der Pfad); die Zeile ist Anzeige.
 - **`STATUS.md`** im Paket-Repo: die Teilziele des Implementierungsplans mit ☐/◐/☑. Jeder Kandidat führt sie nach, sodass sein Tag den Fortschritt bis dahin zeigt.
+- **Intent und Abnahmetest** (in jeder Freigabe):
+  - `@Plan/Intent.md`: Das Sprint-Ziel kommt als Zeile ins *Angestrebte Ergebnis*, mit Kandidat, Memo und Schritt des Abnahmetests. Gibt es für die Zielversion noch keinen Intent, legt die erste Freigabe ihn als neue Hauptversion an; die frühere Fassung bleibt in Git. Er bleibt *Entwurf*, bis der User ihn freigibt.
+  - **Spec:** Das Verhalten führst du in der betroffenen Spec nach und zählst ihre Version hoch. Der **Abnahmetest der Zielversion** bekommt je Sprint-Ziel mindestens einen Schritt mit erwartetem Ergebnis und eine Zeile in der Zuordnung *Sprint-Ziel → Schritte*. Er liegt in einer Spec je Zielversion (etwa `@Spec/<nn> Abnahme <x.y.z>.md`), nie in der Abnahme einer früheren Version; fehlt sie, legt die erste Freigabe sie an.
 - **Laufdateien:** `.aibos/workflow/<kennung>/` committest du mit dem Commit, der einen Stand festhält (Kandidat, Freigabe, Abschluss); in die `.gitignore` kommt der Ordner nie.
 
 ## Abschluss
@@ -73,6 +76,7 @@ Nach „Stopp“ zeigst du **einmal** den ganzen Plan des Abschlusses und fragst
 ## Sichern
 
 - Einen Sync (`<aibos> --workspace sync`) führst du **in einem Subagenten** aus; der Lauf geht derweil weiter.
+- **Nach einer Freigabe** synchronisierst du nicht, auch nicht im Subagenten und auch nicht, wenn der Master-Kontext nach einem Commit einen Sync anbietet; gesichert wird im *Abschluss*.
 - Ist der Sync Teil eines Plans, dem der User zugestimmt hat (etwa des Abschlusses), fragst du nicht noch einmal. Sonst nennt die Rückfrage die ausgehenden Commits aus `git log origin/<zweig>..<zweig>`, wenn der Dialog-Stil sie verlangt.
 - Der Subagent bekommt das Projekt, den Pfad des Weiterleiters und die Kennungen deiner Commits; er führt `--plan` und dann `--yes` aus, hält bei `LARGE DELETION`, einem Geheimnis, fremden Commits oder ungesicherten Dateien des Users an und meldet das Ergebnis. Du gibst es dem User weiter.
 - Solange der Subagent sichert, committest du nicht im selben Projekt.
@@ -81,6 +85,6 @@ Nach „Stopp“ zeigst du **einmal** den ganzen Plan des Abschlusses und fragst
 
 - Vor lokalen, umkehrbaren Schritten (Dateien, Commits, Kandidaten-Tags, Proben) fragst du nicht.
 - Vor Schritten nach außen (Push, Veröffentlichen, Repo anlegen) und vor dem Löschen fragst du; eine Zustimmung zu einem Plan deckt alle Schritte darin (*Abschluss*). Vor einem Push nennst du die ausgehenden Commits im Plan.
-- **Schlussfrage:** Die Frage am Ende einer Antwort enthält nur, was der User entscheiden muss. Standardschritte (Sync im Subagenten, der nächste Schritt des Workflows, lokale Commits) führst du aus und meldest sie nur. Gibt es nichts zu entscheiden, endet die Antwort mit dem nächsten Schritt in einem Satz statt mit einer Auswahl. Am Knoten *Test* ist die Frage „OK oder Befund?“ immer eine Entscheidung.
+- **Schlussfrage:** Die Frage am Ende einer Antwort enthält nur, was der User entscheiden muss. Standardschritte (der nächste Schritt des Workflows, lokale Commits, im *Abschluss* der Sync im Subagenten) führst du aus und meldest sie nur; einen Sync nach einer Freigabe bietest du nicht an. Gibt es nichts zu entscheiden, endet die Antwort mit dem nächsten Schritt in einem Satz statt mit einer Auswahl. Am Knoten *Test* ist die Frage „OK oder Befund?“ immer eine Entscheidung.
 - Du erfindest nichts: Kennungen, Tags und Zahlen kopierst du aus der Ausgabe eines Befehls.
 - Lehnt die Engine ein Event ab, nennst du das in einem Satz mit dem Pfad und den erlaubten Events und überspringst nichts.
