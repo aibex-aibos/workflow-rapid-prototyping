@@ -10,13 +10,11 @@ AIBOS 0.9 oder neuer unter 1.0, Vault gebunden. AIBOS 0.9 kennt den Typ `workflo
 
 ## Holen
 
-Als Beta (Vorabversion) nur mit Bereich:
-
 ```bash
-AIBOS_PRERELEASE=1 ~/.aibos/bin/aibos --fetch "workflow-rapid-prototyping~=0.2.0"
+~/.aibos/bin/aibos --fetch workflow-rapid-prototyping
 ```
 
-oder mit der genauen Fassung, etwa `~/.aibos/bin/aibos --fetch "workflow-rapid-prototyping==0.2.0-rc<n>"`. Die Engine `knowledge-workflows` 0.2 (Bereich `~=0.2.0`) kommt als Abhängigkeit mit. Läufe aus 0.1 lassen sich mit der Engine 0.2 nur lesen; ein neuer Lauf beginnt mit „Rapid Prototyping“.
+Spätere Release-Kandidaten (Beta) gibt es nur mit Bereich, etwa `AIBOS_PRERELEASE=1 ~/.aibos/bin/aibos --fetch "workflow-rapid-prototyping~=0.2.1"`, oder mit der genauen Fassung `"workflow-rapid-prototyping==<x.y.z>-rc<n>"`. Die Engine `knowledge-workflows` 0.2 (Bereich `~=0.2.0`) kommt als Abhängigkeit mit. Läufe aus 0.1 lassen sich mit der Engine 0.2 nur lesen; ein neuer Lauf beginnt mit „Rapid Prototyping“.
 
 ## Benutzen
 
