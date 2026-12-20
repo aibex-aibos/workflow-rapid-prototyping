@@ -12,7 +12,7 @@ do:
         until: test-ok
         do:
           - step: Umsetzen
-            steps: [Spiegelzeile, bauen und prüfen, Plan nachführen, Kandidat bereitlegen, Empfehlung für den Test]
+            steps: [Spiegelzeile, bauen und prüfen, Plan nachführen, Kandidat bereitlegen, Antwort mit Spiegelzeile zuerst und Empfehlung für den Test]
             event: kandidat-bereit
             guard: stand
           - decide: Test
