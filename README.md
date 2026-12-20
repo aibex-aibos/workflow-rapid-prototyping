@@ -16,7 +16,7 @@ Als Beta (Vorabversion) nur mit Bereich:
 AIBOS_PRERELEASE=1 ~/.aibos/bin/aibos --fetch "workflow-rapid-prototyping~=0.2.0"
 ```
 
-oder mit der genauen Fassung, etwa `~/.aibos/bin/aibos --fetch "workflow-rapid-prototyping==0.1.0-rc<n>"`. Die Engine `knowledge-workflows` 0.2.0-rc5 kommt als Abhängigkeit mit. Läufe aus 0.1 lassen sich mit der Engine 0.2 nur lesen; ein neuer Lauf beginnt mit „Rapid Prototyping“.
+oder mit der genauen Fassung, etwa `~/.aibos/bin/aibos --fetch "workflow-rapid-prototyping==0.2.0-rc<n>"`. Die Engine `knowledge-workflows` 0.2 (Bereich `~=0.2.0`) kommt als Abhängigkeit mit. Läufe aus 0.1 lassen sich mit der Engine 0.2 nur lesen; ein neuer Lauf beginnt mit „Rapid Prototyping“.
 
 ## Benutzen
 
